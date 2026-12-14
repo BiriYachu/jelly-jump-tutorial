@@ -23,7 +23,6 @@ Built with React + Vite. React draws the whole page from state; the engine only 
 | `src/game/engine.js` | Game engine: canvas drawing, bouncing, timing, scoring; reports what the page should show |
 | `src/styles.css` | Styles |
 | `index.html` | Vite's page shell (just loads React) |
-| `.github/workflows/deploy.yml` | Builds the page and publishes it to GitHub Pages on every push |
 
 ## Run it locally
 
@@ -33,4 +32,4 @@ npm run dev      # open the local link it prints
 npm run build    # writes the built page to docs/index.html
 ```
 
-The build is a single `docs/index.html` file, so it can also be opened directly or hosted anywhere. On GitHub, the workflow builds and publishes it automatically (Settings > Pages > Source: GitHub Actions).
+The build is a single `docs/index.html` file. Vercel builds and publishes it automatically on every push to `main` (output directory: `docs`).
