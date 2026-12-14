@@ -2,7 +2,7 @@
 
 A short, playful tutorial that teaches children (about 5 years old) how to play **Jelly Jump**, a suppression-reduction vision-therapy game played with red-blue 3D glasses. It is a separate demo; it does not change the real game or any therapy settings.
 
-**Live page:** https://biriyachu.github.io/jelly-jump-tutorial/
+**Live page:** https://jelly-jump-tutorial.vercel.app/
 
 ## What the child sees
 
