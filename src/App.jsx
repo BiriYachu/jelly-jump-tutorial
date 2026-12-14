@@ -1,30 +1,51 @@
-import { useEffect } from 'react';
-import { startGame } from './game.js';
+import { useEffect, useRef, useState } from 'react';
+import { createGame, initialView, SCENES } from './game/engine.js';
+import TopBar from './components/TopBar.jsx';
+import SpeechCard from './components/SpeechCard.jsx';
+import Hud from './components/Hud.jsx';
+import Stage from './components/Stage.jsx';
+import ArrowKeys from './components/ArrowKeys.jsx';
+import NextButton from './components/NextButton.jsx';
 import './styles.css';
 
-// Same markup as the original single-page tutorial; the game script fills it in.
 export default function App() {
-  useEffect(() => { startGame(); }, []);
+  const canvasRef = useRef(null);
+  const gameRef = useRef(null);
+  const [view, setView] = useState(initialView);
+
+  // Start the game once the canvas exists; stop it when the page goes away.
+  useEffect(() => {
+    const game = createGame(canvasRef.current, setView);
+    gameRef.current = game;
+    const onKey = e => game.keyDown(e);
+    const onTap = e => game.tapAnywhere(e);
+    window.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onTap);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onTap);
+      game.destroy();
+      gameRef.current = null;
+    };
+  }, []);
+
+  const game = () => gameRef.current;
+  const scene = SCENES[view.sc].id;
 
   return (
-    <div id="app">
-      <div id="top">
-        <button className="ib" id="snd" aria-label="Sound on or off">{'\u{1F50A}'}</button>
-        <div id="prog" aria-hidden="true"></div>
-      </div>
-      <div id="say" aria-live="polite"></div>
-      <div id="hud"><span id="score"></span><span id="stars"></span></div>
-      <div id="stagebox">
-        <canvas id="cv" width="800" height="520" aria-label="Jelly Jump tutorial scene"></canvas>
-      </div>
-      <div id="keys" className="hide">
-        <button className="key" id="kl" aria-label="Move left">←</button>
-        <span id="keytip" aria-live="polite">or tap the screen</span>
-        <button className="key" id="kr" aria-label="Move right">→</button>
-      </div>
-      <div id="bar">
-        <button className="btn" id="next">Next →</button>
-      </div>
+    <div id="app" className={scene === 'eyes' ? 'eyes' : undefined}>
+      <TopBar sc={view.sc} muted={view.muted} onSound={() => game()?.toggleSound()} />
+      <SpeechCard {...view.say} />
+      <Hud {...view.hud} />
+      <Stage ref={canvasRef} fade={view.fade} onPointerDown={e => game()?.canvasDown(e)} />
+      <ArrowKeys
+        hidden={scene !== 'play'}
+        tip={view.keytip}
+        showKey={view.showKey}
+        downKey={view.downKey}
+        onPress={dir => game()?.arrowKey(dir)}
+      />
+      <NextButton hidden={scene === 'play'} label={scene === 'go' ? 'Play again ↻' : 'Next →'} onClick={() => game()?.next()} />
       <div id="grown"></div>
     </div>
   );
