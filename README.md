@@ -14,13 +14,15 @@ Colours are channel-pure (Jelly `#0066ff`, steps `#ff0000`), so through the glas
 
 ## Project
 
-Built with React + Vite.
+Built with React + Vite. React draws the whole page from state; the engine only draws the game on the canvas.
 
 | Path | What it is |
 | --- | --- |
-| `src/App.jsx` | Page layout (React) |
-| `src/game.js` | Game logic: canvas drawing, bouncing, controls, scoring |
+| `src/App.jsx` | Puts the page together and starts the game |
+| `src/components/` | `TopBar` (sound + progress), `SpeechCard`, `Hud` (score + stars), `Stage` (canvas), `ArrowKeys`, `NextButton` |
+| `src/game/engine.js` | Game engine: canvas drawing, bouncing, timing, scoring; reports what the page should show |
 | `src/styles.css` | Styles |
+| `index.html` | Vite's page shell (just loads React) |
 | `.github/workflows/deploy.yml` | Builds the page and publishes it to GitHub Pages on every push |
 
 ## Run it locally
